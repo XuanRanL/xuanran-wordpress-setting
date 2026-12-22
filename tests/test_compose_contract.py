@@ -14,8 +14,8 @@ def service_block(name):
 
 class ComposeContractTests(unittest.TestCase):
     def test_runtime_images_are_digest_pinned_without_version_change(self):
-        for service, tag in [('nginx', 'nginx:1.30-alpine'),
-                             ('db', 'mysql:8.4.13'), ('redis', 'redis:8.10.3-alpine3.23')]:
+        for service, tag in [('nginx', 'nginx:1.30.9-alpine'),
+                             ('db', 'mysql:8.4.13.1'), ('redis', 'redis:8.10.5-alpine3.23')]:
             image = re.search(r'^    image: (\S+)$', service_block(service), re.MULTILINE).group(1)
             self.assertRegex(image, '^' + re.escape(tag) + r'@sha256:[0-9a-f]{64}$')
 
@@ -25,6 +25,12 @@ class ComposeContractTests(unittest.TestCase):
         self.assertEqual(len(probes), 2)
         timeout = int(re.search(r'^      timeout: (\d+)s$', block, re.MULTILINE).group(1))
         self.assertGreaterEqual(timeout, sum(probes) + 2)
+
+
+class PhpFpmPoolContractTests(unittest.TestCase):
+    def test_query_string_never_reaches_argv(self):
+        pool = (ROOT/'php/www.conf').read_text(encoding='utf-8')
+        self.assertRegex(pool, r'(?m)^php_admin_flag\[register_argc_argv\] = off$')
 
 
 class WordPressSettingsContractTests(unittest.TestCase):

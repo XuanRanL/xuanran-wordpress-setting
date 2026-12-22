@@ -109,9 +109,14 @@ build created 2026-11-19 14:53Z, CLI 14:55Z, WP-CLI 2.12.0). Previous pins: PHP
 
 Compose runtime images:
 
-- `nginx:1.30-alpine` (nginx 1.30.7) — `sha256:3bc3836dc0be3b811f238210360bf8e7ca8a2d0effdae46160bf1f3578710051`
-- `mysql:8.4.13` — `sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902`
-- `redis:8.10.3-alpine3.23` (Redis 8.10.3) — `sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3` Digest updates remain
+- `nginx:1.30.9-alpine` — `sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5` (security release of 2026-12-09)
+- `mysql:8.4.13.1` — `sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378`
+- `redis:8.10.5-alpine3.23` — `sha256:2a58d42216369bf49c5054fd0c6dd01586c1805f84af3ec93a3bcb88f8d119cd`
+
+These three are what all 32 production sites run since 2026-12-13. The WordPress base stays at PHP 8.3.37 for now:
+Docker Hub no longer rebuilds the `7.1.5-*` tags, so PHP 8.3.38 (2026-12-17) only ships in images that carry WordPress
+7.2. For a new site: bootstrap first (that puts 7.1.5 into `html/`), then point the FROM line at `wordpress:php8.3-fpm`
+(with its digest) and run `php-patch.sh`; the files in `html/` stay as they are. Digest updates remain
 an explicit reviewed change. nginx's healthcheck timeout is 12 seconds to cover
 both sequential five-second probes with startup/pipe margin.
 

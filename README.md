@@ -16,7 +16,7 @@ requirements. New Compose healthchecks require the matching new FPM image.
 
 | Layer | Choice | Why |
 |------|--------|-----|
-| MySQL | 8.4.13, `--skip-log-bin`, redo-log 512M, redo log flushed at every commit | current LTS; no binlog (no replication/PITR) saves IO; a committed order survives a power cut (see "MySQL durability") |
+| MySQL | 8.4.13.1, `--skip-log-bin`, redo-log 512M, redo log flushed at every commit | current LTS; no binlog (no replication/PITR) saves IO; a committed order survives a power cut (see "MySQL durability") |
 | WordPress | built-in code editor off (`DISALLOW_FILE_EDIT`); core installs minor releases only by itself (`WP_AUTO_UPDATE_CORE='minor'`) | a stolen admin login cannot rewrite PHP from wp-admin, while installing and updating plugins there still works; a new major version is tested on one site first |
 | PHP OPcache | 512 MB, interned strings 128 MB, JIT **off**, `validate_timestamps=1` (60s) | WooCommerce + builder theme + translation plugin fill 256/32; stable with Wordfence/heavy plugins; updates auto-apply |
 | Redis | `maxmemory 256mb`, `allkeys-lru`, no persistence | pure object cache, bounded RAM |
